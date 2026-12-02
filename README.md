@@ -6,12 +6,12 @@ Eine **Mod** ist eine kleine Erweiterung, die Claude Code um eigene Funktionen e
 
 ## Was die Mod macht
 
-- **Wasser:** Alle 30 Minuten erinnert sie dich an einen Schluck warmes Wasser. Die Tassen zählst du selbst im Bedienfeld mit (+1 Tasse). Jeden Tag beginnt der Zähler wieder bei null.
-- **Pause nach 80 Minuten:** Zuerst 2 Minuten bewegen, dann 10 Minuten zeichnen mit Block und Bleistift, dann das Signal «Stift weg».
+- **Wasser:** Alle 20 Minuten erinnert sie dich an einen Schluck warmes Wasser. Die Tassen zählst du selbst im Bedienfeld mit (+1 Tasse). Jeden Tag beginnt der Zähler wieder bei null.
+- **Pause nach 60 Minuten:** Zuerst 5 Minuten bewegen, dann 10 Minuten zeichnen mit Block und Bleistift, dann das Signal «Stift weg».
 - **Wasser wartet:** Fällt ein Schluck in die Pause, kommt er erst 3 Minuten nach ihrem Ende. So bleibt nach «Stift weg» Zeit zum Fertigzeichnen.
 - **Jede Erinnerung** kommt mit eigenem Ton, kurzer Textmeldung, einer Mitteilung von macOS und einer Ansage der Mac-Stimme «Anna».
 - **Eigene Schalter:** Wasser, Bewegen, Zeichnen und «Stift weg» lassen sich einzeln ein- und ausschalten.
-- **Niemand am Computer:** Nach 25 Minuten ohne Tastatur und Maus ruhen die Rituale, zum Beispiel über Mittag oder nachts. Sobald du zurück bist, beginnt ein frischer 80-Minuten-Block. Bewegen und Zeichnen zählen nicht als Abwesenheit.
+- **Niemand am Computer:** Nach 25 Minuten ohne Tastatur und Maus ruhen die Rituale, zum Beispiel über Mittag oder nachts. Sobald du zurück bist, beginnt ein frischer 60-Minuten-Block. Bewegen und Zeichnen zählen nicht als Abwesenheit.
 
 ## Was die Mod auf deinem Computer tut, und was nicht
 
@@ -67,7 +67,7 @@ Noch nie mit dem Terminal gearbeitet? Claude Code im Terminal einrichten geht mi
 | An / Aus | schaltet eine Erinnerung ein oder aus |
 | +1 Tasse / −1 | zählt deine Tassen für heute |
 | Pause jetzt | startet die Pause sofort |
-| Neu starten | beginnt einen frischen 80-Minuten-Block |
+| Neu starten | beginnt einen frischen 60-Minuten-Block |
 | Beenden | beendet Bewegen oder Zeichnen vorzeitig |
 | Getrunken / Tasse leer, +1 | bestätigt die Wasser-Erinnerung über dem Eingabefeld |
 | Probe | spielt alle Signale zum Anhören ab |

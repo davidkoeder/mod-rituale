@@ -5,6 +5,7 @@ import type { Plan, Schalter, Tassen } from '../types'
 import {
   ABWESEND_MS,
   ARBEIT_MS,
+  BEWEGEN_MS,
   KEINE_TASSEN,
   MIN,
   NACH_BLOCK_MS,
@@ -66,10 +67,10 @@ const MELDUNG: Record<
     nach: 900,
   },
   bewegen: {
-    text: 'Pause: 2 Minuten bewegen.',
+    text: 'Pause: 5 Minuten bewegen.',
     klang: 'sounds/bewegen.wav',
     sprich: name =>
-      `${hallo(name)}, Zeit, kurz zwei Minuten aufzustehen und den Körper zu spüren.`,
+      `${hallo(name)}, Zeit, kurz fünf Minuten aufzustehen und den Körper zu spüren.`,
     nach: 1_300,
   },
   zeichnen: {
@@ -235,7 +236,7 @@ async function aendern($: Dollar, fn: (d: Daten, jetzt: number) => Partial<Daten
 const umschalten = ($: Dollar, key: keyof Schalter) =>
   aendern($, (d, jetzt) => {
     const schalter = { ...d.schalter, [key]: !d.schalter[key] }
-    // Wasser wieder an: der nächste Schluck in 30 Minuten, nicht sofort.
+    // Wasser wieder an: der nächste Schluck in 20 Minuten, nicht sofort.
     const plan =
       key === 'wasser' && schalter.wasser ? { ...d.plan, wasserFaellig: jetzt + WASSER_MS } : d.plan
     return { schalter, plan }
@@ -334,7 +335,7 @@ export const register: Register = on => {
         <Text bold>Niemand am Computer</Text>
         <Text dimColor>
           Seit {String(ABWESEND_MS / MIN)} Minuten keine Eingabe. Die Rituale ruhen. Sobald du
-          zurück bist, beginnt ein frischer 80-Minuten-Block.
+          zurück bist, beginnt ein frischer {String(ARBEIT_MS / MIN)}-Minuten-Block.
         </Text>
       </Box>
     ) : p.phase === 'arbeit' ? (
@@ -375,7 +376,7 @@ export const register: Register = on => {
     return (
       <Box flexDirection="column" gap={1}>
         <Box flexDirection="column">
-          {zeile('Wasser', 'alle 30 Min', 'wasser', 'w')}
+          {zeile('Wasser', 'alle 20 Min', 'wasser', 'w')}
           <Text dimColor>{wasserText}</Text>
           <Box flexDirection="row" justifyContent="space-between" alignItems="center" gap={1}>
             <Text>
@@ -391,8 +392,8 @@ export const register: Register = on => {
         {arbeit}
 
         <Box flexDirection="column">
-          <Text bold>Pause nach 80 Min</Text>
-          {zeile('Bewegen', '2 Min', 'bewegen', 'b')}
+          <Text bold>Pause nach {String(ARBEIT_MS / MIN)} Min</Text>
+          {zeile('Bewegen', `${BEWEGEN_MS / MIN} Min`, 'bewegen', 'b')}
           {zeile('Zeichnen', '10 Min', 'zeichnen', 'z')}
           {zeile('Signal', '«Stift weg»', 'stiftWeg', 's')}
         </Box>

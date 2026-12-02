@@ -2,9 +2,9 @@
 import type { Phase, Plan, Schalter, Tassen } from '../types'
 
 export const MIN = 60_000
-export const WASSER_MS = 30 * MIN
-export const ARBEIT_MS = 80 * MIN
-export const BEWEGEN_MS = 2 * MIN
+export const WASSER_MS = 20 * MIN
+export const ARBEIT_MS = 60 * MIN
+export const BEWEGEN_MS = 5 * MIN
 export const ZEICHNEN_MS = 10 * MIN
 /**
  * Ein Schluck, der während eines Blocks fällig wurde, kommt so lange nach dessen Ende:
@@ -45,7 +45,7 @@ function block(p: Plan, phase: Phase, dauer: number, jetzt: number): Plan {
   return { ...p, phase, start: jetzt, ende: jetzt + dauer, wasserOffen: null }
 }
 
-/** Zurück an die Arbeit: neue 80 Minuten; ein aufgestauter Schluck kommt eine Minute später. */
+/** Zurück an die Arbeit: neue Arbeitszeit; ein aufgestauter Schluck kommt eine Minute später. */
 export function zurArbeit(p: Plan, jetzt: number): Plan {
   return {
     ...p,
@@ -88,7 +88,7 @@ export function weiter(
     if (ruhe >= ABWESEND_MS) {
       return { plan: { ...p, weg: true, wasserOffen: null }, signale: [] }
     }
-    // Zurück: frischer 80-Minuten-Block, Wasser in 30 Minuten.
+    // Zurück: frischer Arbeitsblock, Wasser erst nach einem vollen Abstand.
     if (p.weg) return { plan: frisch(jetzt), signale: [] }
   }
 
